@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study: SQL-to-Chart AI Copilot — Maya Lin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="05b02e2768e0277d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#456818',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2ED8D',
+        'light-on-secondary-container': '#496D1C',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FCF9F4',
+        'light-on-background': '#1C1C19',
+        'light-surface': '#FCF9F4',
+        'light-surface-dim': '#DCDAD5',
+        'light-surface-bright': '#FCF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3EE',
+        'light-surface-container': '#F0EDE9',
+        'light-surface-container-high': '#EBE8E3',
+        'light-surface-container-highest': '#E5E2DD',
+        'light-on-surface': '#1C1C19',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#31302D',
+        'light-inverse-on-surface': '#F3F0EB',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#A9D477',
+        'dark-on-secondary': '#1E3700',
+        'dark-secondary-container': '#305201',
+        'dark-on-secondary-container': '#9CC56A',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E5E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1C1C19',
+        'dark-surface-container': '#20201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E5E2DD',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E5E2DD',
+        'dark-inverse-on-surface': '#31302D',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Newsreader"', 'sans-serif'],
+        'headline': ['"Newsreader"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.75px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Lato:wght@400;700&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Minimal Navigation Bar (Shell Parity) -->
+    <header class="w-full border-b border-light-outline-variant/60 bg-light-surface sticky top-0 z-20">
+      <div class="max-w-[1160px] mx-auto px-6 h-16 flex items-center justify-between gap-6">
+        <a href="#top" class="font-headline text-title-lg text-light-on-surface tracking-tight" data-design-text-token="title-lg">Maya Lin</a>
+        <nav aria-label="Primary navigation" class="flex items-center gap-6">
+          <a href="#selected-work" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Selected Work</a>
+          <a href="#live-prototypes" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Live Prototypes</a>
+          <a href="#philosophy" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">About</a>
+          <a href="#resume" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">Resume (PDF)</a>
+          <a href="#linkedin" class="inline-flex items-center gap-1 font-body text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+            <span>LinkedIn</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_outward</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1 w-full max-w-[1160px] mx-auto px-6 py-12 flex flex-col gap-14">
+
+      <!-- Contextual Back Link + Story Bank Tags -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <a href="#selected-work" class="inline-flex items-center gap-1.5 font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Selected Work</span>
+        </a>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-secondary font-mono text-label-sm" data-design-text-token="label-sm">Technical Depth</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">0-to-1 Prototype</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">Trade-Offs</span>
+          <span class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-mono text-label-sm" data-design-text-token="label-sm">Influence w/o Authority</span>
+        </div>
+      </div>
+
+      <!-- Top Block: BLUF & 1-Sentence Pitch -->
+      <section aria-labelledby="case-study-title" class="flex flex-col gap-8 pb-10 border-b border-light-outline-variant/60">
+        <div class="flex flex-col gap-4 max-w-4xl">
+          <span class="font-mono text-label-sm text-light-primary uppercase" data-design-text-token="label-sm">BLUF · Flagship AI Case Study</span>
+          <h1 id="case-study-title" class="font-headline text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">
+            Cut ops data wait time from 3.2 days to 1.6s with a schema-bound SQL-to-Chart AI copilot.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-3xl" data-design-text-token="body-lg">
+            Built a weekend prototype into an internal pilot with a 94% golden-set eval pass rate, cutting ad-hoc Data Engineering SQL tickets by 68% while blocking unsafe queries deterministically.
+          </p>
+        </div>
+
+        <!-- BLUF Summary Table / Grid -->
+        <div class="grid grid-cols-12 gap-6 items-stretch">
+          <div class="col-span-8 bg-light-surface-container-low rounded-md p-6 flex flex-col justify-between gap-4">
+            <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">The 1-Sentence Pitch</span>
+            <p class="font-headline text-headline-md text-light-on-surface text-pretty" data-design-text-token="headline-md">
+              “My hypothesis was that non-SQL ops leads only need single-turn cohort queries, I built a schema-bound SQL generator with an AST validator, it worked because it cut wait time by 99% at 1.6s p95 latency, and my guardrail was a deterministic fallback to saved SQL templates whenever confidence dropped below 0.80.”
+            </p>
+          </div>
+
+          <div class="col-span-4 bg-light-surface-container-low rounded-md p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-3">
+              <div>
+                <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Role &amp; Scope</span>
+                <p class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">PM &amp; Solo Prototyper · 0-to-1 Pilot</p>
+              </div>
+              <div>
+                <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Timeline &amp; Team</span>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">48h build + 2-week pilot with 1 Staff Data Eng</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-light-outline-variant/50">
+              <a href="#live-prototype" class="inline-flex items-center gap-1 font-body text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+                <span>Live Prototype</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </a>
+              <a href="#loom" class="inline-flex items-center gap-1 font-body text-label-lg text-light-secondary hover:underline" data-design-text-token="label-lg">
+                <span>90s Loom</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_circle</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: The Stakes & User Problem (Scene 1) -->
+      <section aria-labelledby="sec1-heading" class="grid grid-cols-12 gap-8 items-start">
+        <div class="col-span-4 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">Scene 01</span>
+          <h2 id="sec1-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">The Stakes &amp; User Problem</h2>
+        </div>
+
+        <div class="col-span-8 flex flex-col gap-5">
+          <div class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-4">
+            <div>
+              <h3 class="font-body text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Why It Mattered</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Fintech Ops leads waited an average of 3.2 business days for Data Engineering to answer ad-hoc merchant payout questions—delaying SLA breach interventions and costing ~14 hours/week of senior engineering context-switching.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant/50">
+              <h3 class="font-body text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Specific User Segment</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Non-SQL Operations &amp; Risk leads reconciling weekly merchant payout anomalies and KYC queue bottlenecks every Monday morning.
+              </p>
+            </div>
+            <div class="pt-3 border-t border-light-outline-variant/50">
+              <h3 class="font-body text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Status Quo Workaround</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Ops leads exported 50,000-row raw CSVs into Google Sheets (crashing browsers) or filed Jira tickets in #data-requests that sat in backlog behind core ETL pipelines.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: The Key Decision & Trade-offs (Scene 2) -->
+      <section aria-labelledby="sec2-heading" class="grid grid-cols-12 gap-8 items-start pt-8 border-t border-light-outline-variant/60">
+        <div class="col-span-4 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">Scene 02 · Most Important</span>
+          <h2 id="sec2-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Key Decisions &amp; Trade-offs</h2>
+        </div>
+
+        <div class="col-span-8 grid grid-cols-2 gap-6 items-stretch">
+          <!-- Decision 1 -->
+          <article class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-4 h-full">
+            <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Decision 01</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Schema-bound single turn over open-ended chat agent</h3>
+            <div class="flex flex-col gap-3">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Chose &amp; Why:</strong> Restricted prompts to 6 curated analytics views in a single-turn query bar so SQL stays deterministic and auditable.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Said No To:</strong> Multi-turn autonomous SQL agent—it increased token cost 4x and hallucinated table joins across 40+ raw tables.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Counter-argument:</strong> Limits complex multi-step follow-ups, mitigated via one-click &#34;Refine in SQL&#34; editor.
+              </p>
+            </div>
+          </article>
+
+          <!-- Decision 2 -->
+          <article class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-4 h-full">
+            <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Decision 02</span>
+            <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">AST read-only linter before execution</h3>
+            <div class="flex flex-col gap-3">
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Chose &amp; Why:</strong> Added a deterministic SQL parser rejecting any non-SELECT, unbounded `CROSS JOIN`, or missing `LIMIT 500`.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Said No To:</strong> Relying purely on prompt instructions (&#34;Only write SELECT queries&#34;)—prompting alone is not a security boundary.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Counter-argument:</strong> Adds ~35ms parsing overhead and occasionally rejects valid CTEs, which we whitelisted in v1.4.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: The Prototype & Execution Challenge (Scene 3) -->
+      <section aria-labelledby="sec3-heading" class="grid grid-cols-12 gap-8 items-start pt-8 border-t border-light-outline-variant/60">
+        <div class="col-span-4 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">Scene 03</span>
+          <h2 id="sec3-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Prototype &amp; Execution</h2>
+        </div>
+
+        <div class="col-span-8 flex flex-col gap-6">
+          <div class="bg-light-surface-container-low rounded-md p-5 flex flex-col gap-4">
+            <div class="bg-light-surface-container-lowest rounded p-2 border border-light-outline-variant/40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAobWUfz6LpkiDyIfnoB5zJwwupnZ9YNkjZJdZB-IMMUr8tqh9hQv--4qNm1n79q6phJYOGguEhYgIDXVR-8H8DJKtM31XDPvQmMtjhrpiuULEHA0ukkv5Qh64i0zhkgLdCbq3B5PlGzYXEgbaXLDKdQl1jwb0TJuUHf3SM-PpdQFaxuJRT322msIxv8uvxDgzgh5EEGAYScntRwiwHTK71dSyVYi-YPgngFw5HSVDRw0JVoEiILakAjTOxe0FN2x4" alt="SQL-to-Chart AI Copilot interface showing natural language prompt, generated SQL with AST check, and chart output" class="w-full aspect-video object-cover rounded-sm" data-stitch-original-src="4834327e895a3547===../../images/project_ai_sql_copilot.jpg">
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-2">
+              <div>
+                <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">01 · Prompt</span>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ops lead types plain English question scoped to 6 verified tables.</p>
+              </div>
+              <div>
+                <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">02 · Validate</span>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">AST linter verifies read-only syntax and enforces a 5s query timeout.</p>
+              </div>
+              <div>
+                <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">03 · Fallback</span>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Confidence &lt; 0.80 surfaces 3 deterministic saved SQL templates.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-3">
+            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Greatest Challenge &amp; Influence Without Authority</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Our Staff Data Engineer initially blocked read-replica access over fears of full-table scans during peak payout hours. Instead of escalating, I ran a 50-query shadow benchmark on a staging snapshot, proved the AST linter + `LIMIT 500` kept p95 CPU under 12%, and co-designed the 5-second timeout circuit breaker together—turning a blocker into our pilot sponsor.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Metrics, Guardrails & AI Production Thinking ("Close the Doors") -->
+      <section aria-labelledby="sec4-heading" class="grid grid-cols-12 gap-8 items-start pt-8 border-t border-light-outline-variant/60">
+        <div class="col-span-4 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">Close the Doors</span>
+          <h2 id="sec4-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Metrics, Guardrails &amp; AI Production</h2>
+        </div>
+
+        <div class="col-span-8 flex flex-col gap-6">
+          <div class="grid grid-cols-2 gap-6">
+            <div class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">Success Metrics</span>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">North Star:</strong> Weekly self-serve queries completed without Data Eng assist (42/wk in pilot).
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Tracking:</strong> p95 latency (`1.6s`), AST pass rate (`98.2%`), and chart export rate (`64%`).
+              </p>
+            </div>
+
+            <div class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-3">
+              <span class="font-mono text-label-sm text-light-primary" data-design-text-token="label-sm">Guardrails &amp; Reversal</span>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Guardrail:</strong> Read-replica CPU &lt; 65% and zero incorrect financial figures reported in Ops Slack.
+              </p>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                <strong class="text-light-on-surface">Rollback Trigger:</strong> Auto-disable AI route and revert to saved templates if golden-set accuracy drops below 90%.
+              </p>
+            </div>
+          </div>
+
+          <!-- AI Production Thinking Block -->
+          <div class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-4">
+            <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">AI Production Thinking</span>
+            <div class="grid grid-cols-3 gap-5">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Latency–Cost–Quality</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Pruned schema context to 1,400 tokens, hitting 1.6s p95 TTFT at $0.004/query with 94% accuracy.
+                </p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Evals &amp; Safety</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  50-query offline golden set run on every prompt edit; low-confidence queries trigger human-verified templates.
+                </p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Staged Rollout</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  5% Ops pilot (5 leads, 2 weeks) → 50% Risk &amp; GTM → 100% internal launch.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Impact & Transferable Insight -->
+      <section aria-labelledby="sec5-heading" class="grid grid-cols-12 gap-8 items-start pt-8 border-t border-light-outline-variant/60">
+        <div class="col-span-4 flex flex-col gap-2">
+          <span class="font-mono text-label-sm text-light-secondary" data-design-text-token="label-sm">Closing</span>
+          <h2 id="sec5-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Impact &amp; Insight</h2>
+        </div>
+
+        <div class="col-span-8 flex flex-col gap-6">
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-light-surface-container-low rounded-md p-5 flex flex-col gap-1">
+              <span class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">-68%</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ad-hoc Data Eng SQL tickets</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-5 flex flex-col gap-1">
+              <span class="font-headline text-headline-lg text-light-secondary tabular-nums" data-design-text-token="headline-lg">94%</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Golden-set eval pass rate</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-5 flex flex-col gap-1">
+              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">1.6s</span>
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">p95 query-to-chart latency</span>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-low rounded-md p-6 flex flex-col gap-2">
+            <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">What Changed &amp; What I’d Do Differently</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Pilot feedback showed Ops leads trusted charts 3x more when the generated SQL was visible beside the graph rather than hidden in a collapsed drawer. Next time, I would build the 50-query golden eval set on Day 1 before writing any prompt—it saved us from chasing edge cases that users never actually asked.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="w-full border-t border-light-outline-variant/60 bg-light-surface-container-low">
+      <div class="max-w-[1160px] mx-auto px-6 py-8 flex flex-wrap items-center justify-between gap-6">
+        <div class="flex flex-wrap items-center gap-4">
+          <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">content_copy</span>
+            <span id="copy-email-label" class="font-mono text-label-sm" data-design-text-token="label-sm">maya.lin.pm@gmail.com</span>
+          </button>
+          <a href="#linkedin" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">LinkedIn</a>
+          <a href="#github" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change" data-design-text-token="label-lg">GitHub</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-label-sm" data-design-text-token="label-sm">
+            Targeting APM / PM roles · San Francisco or Remote
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('copy-email-btn');
+      const label = document.getElementById('copy-email-label');
+      if (!btn || !label) return;
+      btn.addEventListener('click', function () {
+        const email = 'maya.lin.pm@gmail.com';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).catch(function () {});
+        }
+        label.textContent = 'Copied: ' + email;
+        setTimeout(function () { label.textContent = email; }, 2000);
+      });
+    })();
+  </script>
+
+
+</body></html>

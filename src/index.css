@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Color Palette — Light Editorial Warm Paper */
+  --color-light-primary: #781F00;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #9A3412;
+  --color-light-on-primary-container: #FFBDA9;
+
+  --color-light-secondary: #456818;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #C2ED8D;
+  --color-light-on-secondary-container: #496D1C;
+
+  --color-light-tertiary: #004172;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #005999;
+  --color-light-on-tertiary-container: #ABCFFF;
+
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+
+  --color-light-background: #FCF9F4;
+  --color-light-on-background: #1C1C19;
+  --color-light-surface: #FCF9F4;
+  --color-light-surface-dim: #DCDAD5;
+  --color-light-surface-bright: #FCF9F4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F6F3EE;
+  --color-light-surface-container: #F0EDE9;
+  --color-light-surface-container-high: #EBE8E3;
+  --color-light-surface-container-highest: #E5E2DD;
+  --color-light-on-surface: #1C1C19;
+  --color-light-surface-variant: #FCDCD3;
+  --color-light-on-surface-variant: #57423C;
+  --color-light-outline: #8B716A;
+  --color-light-outline-variant: #DEC0B7;
+  --color-light-inverse-surface: #31302D;
+  --color-light-inverse-on-surface: #F3F0EB;
+  --color-light-inverse-primary: #FFB59F;
+
+  /* Typography */
+  --font-display: "Newsreader", Georgia, serif;
+  --font-headline: "Newsreader", Georgia, serif;
+  --font-title: "Lato", system-ui, -apple-system, sans-serif;
+  --font-body: "Lato", system-ui, -apple-system, sans-serif;
+  --font-label: "Lato", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, monospace;
+
+  /* Transition timing */
+  --ease-state-change: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 3rem;
+    line-height: 3.375rem;
+    letter-spacing: -0.75px;
+    font-weight: 500;
+  }
+  .text-display-lg-mobile {
+    font-size: 2rem;
+    line-height: 2.375rem;
+    letter-spacing: -0.4px;
+    font-weight: 500;
+  }
+  .text-headline-lg {
+    font-size: 2.125rem;
+    line-height: 2.625rem;
+    letter-spacing: -0.4px;
+    font-weight: 500;
+  }
+  .text-headline-lg-mobile {
+    font-size: 1.625rem;
+    line-height: 2rem;
+    letter-spacing: -0.25px;
+    font-weight: 500;
+  }
+  .text-headline-md {
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    letter-spacing: -0.2px;
+    font-weight: 500;
+  }
+  .text-title-lg {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    letter-spacing: 0px;
+    font-weight: 700;
+  }
+  .text-title-md {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0px;
+    font-weight: 700;
+  }
+  .text-body-lg {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 0.9375rem;
+    line-height: 1.4375rem;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.1px;
+    font-weight: 700;
+  }
+  .text-label-sm {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.3px;
+    font-weight: 500;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

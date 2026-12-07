@@ -1,3 +1,8 @@
+import projectAiSqlCopilotImg from '../assets/images/project_ai_sql_copilot_1796630317500.jpg';
+import projectFunnelAnalyticsImg from '../assets/images/project_funnel_analytics_1796630316638.jpg';
+import projectOnboardingSlaImg from '../assets/images/project_onboarding_sla_1796630317971.jpg';
+import projectUpiReconcileImg from '../assets/images/project_upi_reconcile_1796630314859.jpg';
+
 export type ProjectId = 'upi-reconcile' | 'funnel-analytics' | 'kyc-sla' | 'ai-sql-copilot';
 
 export interface CaseStudyKpi {
@@ -111,7 +116,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     mobileHypothesis:
       'Hypothesis: Auto-matching bank UTRs against invoice IDs eliminates manual VLOOKUPs, cutting close time by 62% with a 1-click override.',
     ctaSecondaryLabel: 'Live Prototype',
-    imageSrc: '/src/assets/images/project_upi_reconcile_1796630314859.jpg',
+    imageSrc: projectUpiReconcileImg,
     imageAlt: 'UPI and ACH daily merchant payout reconciliation interface',
     caseStudy: {
       storyBankTags: ['0-to-1 Launch', 'Trade-Offs', 'Fintech Ops', 'Merchant Empathy'],
@@ -264,7 +269,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     mobileHypothesis:
       'Hypothesis: Surfacing total landed cost at step 1 instead of step 3 reduces cart abandonment by 14% without hurting AOV.',
     ctaSecondaryLabel: 'Live Demo',
-    imageSrc: '/src/assets/images/project_funnel_analytics_1796630316638.jpg',
+    imageSrc: projectFunnelAnalyticsImg,
     imageAlt: 'Checkout funnel conversion and pricing tier drop-off analytics dashboard',
     caseStudy: {
       storyBankTags: ['Data-Driven', 'Pricing & Growth', 'Experimentation', 'SQL Analytics'],
@@ -414,7 +419,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     mobileHypothesis:
       'Hypothesis: Unifying Risk, Legal, and Ops into one shared exception queue cuts activation time by 82% with zero compliance escalations.',
     ctaSecondaryLabel: 'Live Demo',
-    imageSrc: '/src/assets/images/project_onboarding_sla_1796630317971.jpg',
+    imageSrc: projectOnboardingSlaImg,
     imageAlt: 'Merchant KYC verification pipeline and automated SLA timer interface',
     caseStudy: {
       storyBankTags: ['Influence w/o Authority', 'Cross-Functional', 'Operations SLA', 'Risk & Legal'],
@@ -564,7 +569,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     mobileHypothesis:
       'Hypothesis: Routing schema-bound prompts to a deterministic SQL validator lets ops leads self-serve charts under 1.8s p95 latency.',
     ctaSecondaryLabel: 'Live Prototype',
-    imageSrc: '/src/assets/images/project_ai_sql_copilot_1796630317500.jpg',
+    imageSrc: projectAiSqlCopilotImg,
     imageAlt: 'AI SQL-to-Chart copilot showing query bar, generated SQL, and deterministic fallback',
     caseStudy: {
       storyBankTags: [
